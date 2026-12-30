@@ -986,27 +986,4 @@ This project demonstrates my practical application of data cleaning, SQL analysi
 
 **Location:** Nigeria
 
-
-### Dashboard Overview
-
-### Page 1 — Overview
-![Overview](Customer_Churn_Overview.PNG)
-
-### Page 2 — Customer Segmentation
-![Customer Segmentation](Customer_Churn_Segmentation.PNG)
-
-### Page 3 — Business Insights
-![Business Insights](Customer_Churn_Business_Insights.PNG)
-
-
-
-### Repository Structure
-1. Customer_Churn_Analysis.sql        - All MySQL queries
-3. Customer_Churn_Analysis.pdf        - Dashboard PDF export
-4. Customer_Churn_Analysis.PNG        - 3 Project Dashboard PNG
-5. README.md                          - Project documentationy
-
-### Author
-Adesoji Justina Ayomide | Data Analyst | SQL |Power BI| Excel| Nigeria | 
-
    
