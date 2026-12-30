@@ -96,20 +96,190 @@ The project was guided by the following business and analytical questions:
 13. Which customer segments should the business prioritise for retention interventions?
 14. What actionable strategies could help reduce customer churn and protect recurring revenue?
 
+## 5. Dataset Overview
+
+The project uses a **synthetic customer behaviour dataset modelled on real-world subscription-based SaaS business patterns**.
+
+The dataset contains 15,000 customer records and 21 features covering customer demographics, subscription details, billing information, customer behaviour, and satisfaction. It was used to investigate customer churn patterns, evaluate revenue impact, and identify customer segments with higher churn risk.
+
+### 5.1 Dataset Summary
+
+| Attribute | Description |
+|---|---|
+| Dataset Name | Customer Behaviour Dataset |
+| Industry | Subscription-Based Business / SaaS |
+| Total Records | 15,000 Customers |
+| Total Features | 21 |
+| Data Type | Synthetic Dataset |
+| Data Structure | Customer-Level Records |
+| Target Variable | Churn |
+| Primary Focus | Customer Churn and Revenue Analysis |
+
+### 5.2 Dataset Categories
+
+The dataset contains information across the following analytical categories:
+
+| Category | Description |
+|---|---|
+| Customer Demographics | Customer background and demographic information. |
+| Subscription Information | Contract types and subscription plans. |
+| Billing Information | Monthly charges and revenue-related information. |
+| Customer Behaviour | Customer activity and login behaviour. |
+| Customer Satisfaction | Customer satisfaction scores ranging from 1 to 5. |
+| Customer Churn | Indicates whether a customer discontinued their subscription. |
+
+### 5.3 Key Analytical Variables
+
+The following variables were particularly important in the analysis:
+
+| Variable | Analytical Purpose |
+|---|---|
+| `Customer_Id` | Identifies individual customer records. |
+| `Churn` | Identifies customers who discontinued their subscriptions. |
+| `Contract_Type` | Supports comparison of churn across monthly and yearly contracts. |
+| `Subscription_Plan` | Enables comparison across Basic, Standard, and Premium plans. |
+| `Monthly_Charges` | Supports revenue loss and revenue-at-risk calculations. |
+| `Satisfaction_Score` | Helps examine the relationship between customer satisfaction and churn. |
+| `Last_Login_Days_Ago` | Measures customer inactivity and supports churn-risk classification. |
+
+### 5.4 Target Variable
+
+The primary outcome variable is `Churn`, which indicates whether a customer has discontinued their subscription.
+
+The analysis recorded:
+
+- **15,000** total customer records.
+- **4,783** customers who churned.
+- **10,217** customers who remained.
+- **31.9%** overall churn rate.
+
+This dataset provided the foundation for customer segmentation, churn analysis, revenue calculations, and the development of the Power BI dashboards.
+
+## 6. Data Preparation and Quality Assessment
+
+Before conducting the analysis, the customer dataset was prepared in Microsoft Excel to improve data consistency, accuracy, and suitability for database analysis.
+
+The preparation process focused on handling missing values, correcting data types, standardising categorical variables, and validating the dataset before importing it into MySQL.
+
+### 6.1 Data Cleaning
+
+The following cleaning activities were performed:
+
+| Cleaning Activity | Description |
+|---|---|
+| Missing Values | Checked and handled missing values to improve dataset completeness. |
+| Data Type Correction | Reviewed and corrected column data types to ensure values were stored appropriately. |
+| Categorical Standardisation | Standardised categorical values to maintain consistency across customer segments. |
+| Data Formatting | Reviewed data formatting to ensure consistency and readability. |
+
+### 6.2 Data Validation
+
+After cleaning, validation checks were performed to confirm that the dataset was suitable for analysis.
+
+The validation process included:
+
+- Checking the completeness of customer records.
+- Reviewing column data types.
+- Confirming consistency across categorical variables.
+- Verifying the total number of records after preparation.
+- Confirming that all **15,000 customer records** were successfully imported into MySQL.
+
+### 6.3 Database Preparation
+
+Following data cleaning and validation:
+
+1. The prepared dataset was saved in CSV format.
+2. A MySQL database was created for the project.
+3. The cleaned CSV file was imported into MySQL.
+4. The imported records were checked to confirm that all 15,000 customer records were loaded successfully.
+5. The imported table was used for exploratory data analysis and customer segmentation.
+
+### 6.4 Data Quality Outcome
+
+The preparation and validation process ensured that the dataset was ready for subsequent SQL analysis and Power BI reporting.
+
+The successful import of all 15,000 customer records provided the working dataset for investigating churn patterns, customer behaviour, subscription performance, and revenue exposure.
+
+## 7. Tools and Technologies
+
+The project used Excel, MySQL, SQL, and Power BI to prepare the dataset, analyse customer churn, identify high-risk customer segments, and communicate findings through an interactive dashboard.
+
+### 7.1 Microsoft Excel
+**Purpose: Data Cleaning and Preparation**
+
+Excel was used to prepare the raw customer dataset before database import.
+
+Key activities:
+- Handled missing values.
+- Corrected data types.
+- Standardised categorical columns.
+- Reviewed data formatting and consistency.
+- Prepared the cleaned dataset for MySQL import.
+
+### 7.2 MySQL
+**Purpose: Database Management and Data Analysis**
+
+MySQL was used to store the cleaned dataset and perform exploratory analysis.
+
+Key activities:
+- Created the project database and customer table.
+- Imported the cleaned dataset.
+- Validated that all 15,000 customer records were loaded.
+- Explored customer distributions and churn patterns.
+- Analysed churn across contract types, subscription plans, and other customer segments.
+- Developed business insight queries to quantify revenue loss and identify active customers with churn-risk characteristics.
+
+### 7.3 SQL
+**Purpose: Querying and Analytical Investigation**
+
+SQL was used within MySQL to retrieve, aggregate, segment, and analyse customer data.
+
+It supported the investigation of:
+- Overall customer churn.
+- Churn rates across customer segments.
+- Revenue lost through customer churn.
+- Revenue at risk among existing customers.
+- Customer behaviour and satisfaction patterns.
+
+### 7.4 Microsoft Power BI
+**Purpose: Data Visualisation and Business Intelligence**
+
+Power BI was used to build an interactive dashboard presenting the project's findings.
+
+Key activities:
+- Created a three-page dashboard:
+  1. Overview
+  2. Customer Segmentation
+  3. Business Insights
+- Developed DAX measures to calculate churn rate and revenue metrics.
+- Created a weighted churn-risk model using customer satisfaction and login inactivity.
+- Presented customer segments, revenue impact, and churn patterns through interactive visuals.
+
+### 7.5 DAX
+**Purpose: Measures and Risk Modelling**
+
+DAX was used in Power BI to create calculated measures and customer risk classifications.
+
+Key calculations included:
+- Churn Rate
+- Revenue Lost
+- Churn Risk
+- Revenue at Risk
+- Annual Revenue at Risk
+
+The risk model assigned different weights to Low, Medium, and High-risk customers to estimate revenue at risk.
+
+### 7.6 Technology Summary
+
+| Tool / Technology | Role in the Project |
+|---|---|
+| Microsoft Excel | Data cleaning and preparation |
+| MySQL | Database storage and exploratory analysis |
+| SQL | Data querying, aggregation, and segmentation |
+| Microsoft Power BI | Interactive dashboard development |
+| DAX | Measures and weighted churn-risk modelling |
 
 
-### Customer Churn Analysis**
-
-**Overview**
-A data analysis project investigating customer churn patterns for a subscription-based business. The goal was to identify the key drivers of churn, quantify revenue at risk, and provide actionable recommendations to improve customer retention.
-
-**Tools Used**
-- **Excel** — Data cleaning, formatting, and preparation
-- **MySQL** — Exploratory data analysis, segmentation, and business insight queries
-- **Power BI** — interactive 3-page dashboard, DAX measures and weighted risk modelling
-
-**Dataset**
-- 15,000 customer records
 - 21 features covering demographics, billing, behaviour, and satisfaction
 - Synthetic dataset modelled on real SaaS customer behaviour patterns
 
