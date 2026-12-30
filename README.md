@@ -520,6 +520,262 @@ The SQL analysis covered the following areas:
 
 The SQL findings provided the analytical foundation for the Power BI dashboard and the project's business recommendations.
 
+## 9. Power BI Dashboard
+
+Microsoft Power BI was used to transform the results of the customer churn analysis into an interactive, three-page dashboard.
+
+The dashboard presents customer churn patterns, subscription performance, customer satisfaction, and the financial impact of churn. It also includes a weighted risk model to estimate potential revenue exposure from active customers.
+
+### 9.1 Dashboard Structure
+
+The dashboard consists of three pages:
+
+**Page 1: Overview**
+
+The Overview page provides a high-level summary of customer behaviour and churn performance.
+
+Key metrics presented include:
+- Total Customers: 15,000
+- Churned Customers: 4,783
+- Retained Customers: 10,217
+- Overall Churn Rate: 31.9%
+- Monthly Revenue Lost: $257,661
+- Annual Revenue Lost: Approximately $3.09 million
+
+The page gives users an overview of the scale of customer churn and its financial impact.
+
+**Page 2: Customer Segmentation**
+
+The Customer Segmentation page examines churn across different customer groups.
+
+The analysis focuses on:
+- Churn by subscription plan.
+- Churn by contract type.
+- Churn by customer satisfaction score.
+- Churn by customer tenure.
+
+Key findings include:
+- Monthly contract churn: 47.7%.
+- Yearly contract churn: 19.7%.
+- Basic plan churn: 35.7%.
+- Premium plan churn: 20.3%.
+- Customers with satisfaction scores of 1 and 2 recorded churn rates of 79.5% and 72.8%, respectively.
+
+**Page 3: Business Insights**
+
+The Business Insights page focuses on the financial implications of churn and the identification of customers who may require retention attention.
+
+Key metrics include:
+- Monthly Revenue at Risk: Approximately $263,000.
+- Annual Revenue at Risk: Approximately $3.2 million.
+- Total Lifetime Revenue Lost: $3.3 million.
+
+The page also presents insights from the weighted churn-risk model to help identify active customers with higher potential churn risk.
+
+### 9.2 DAX Measures and Calculations
+
+DAX was used to create measures and calculated classifications for the dashboard.
+
+**1. Churn Rate**
+
+Calculates the percentage of customers who have churned.
+
+```dax
+Churn Rate =
+SUM(customer_behavior[Churn])/
+COUNT(customer_behavior[Customer_Id]) * 100
+```
+
+**2. Revenue Lost**
+
+Calculates the monthly charges associated with customers who have churned.
+
+```dax
+Revenue Lost =
+CALCULATE(
+    SUM(customer_behavior[Monthly_Charges]),
+    customer_behavior[Churn] = 1
+)
+```
+
+**3. Churn Risk**
+
+Classifies customers into High, Medium, and Low risk categories using satisfaction scores and days since their last login.
+
+```dax
+Churn Risk =
+IF(
+    customer_behavior[Satisfaction_Score] <= 2 &&
+    customer_behavior[Last_Login_Days_Ago] > 30,
+    "High",
+    IF(
+        customer_behavior[Satisfaction_Score] = 3 &&
+        customer_behavior[Last_Login_Days_Ago] > 20,
+        "Medium",
+        "Low"   
+      )
+)
+```
+
+**4. Revenue at Risk**
+
+Estimates potential revenue exposure by assigning different risk weights to customers based on their churn-risk classification.
+
+```dax
+Revenue at Risk =
+SUMX(
+    customer_behavior,
+    customer_behavior[Monthly_Charges] *
+    SWITCH(
+        customer_behavior[Churn Risk],
+        "Low", 0.2,
+        "Medium", 0.5,
+        "High", 0.9,
+        0
+    )
+)
+```
+
+Risk weights applied:
+
+| Risk Category | Weight |
+|---|---:|
+| Low | 20% |
+| Medium | 50% |
+| High | 90% |
+
+**5. Annual Revenue at Risk**
+
+Projects the monthly revenue-at-risk estimate over 12 months.
+
+```dax
+Annual Revenue at Risk =
+[Revenue at Risk] * 12
+```
+
+### 9.3 Dashboard Outcomes
+
+The Power BI dashboard brings the SQL findings and DAX calculations together in one interactive reporting environment.
+
+It enables users to:
+- Monitor overall customer churn performance.
+- Compare churn across subscription and contract categories.
+- Examine the relationship between satisfaction and churn.
+- Understand the financial impact of customer loss.
+- Identify active customers who may require retention attention.
+- Explore estimated revenue exposure using the weighted risk model.
+
+The dashboard provides a visual foundation for interpreting the analysis and supporting data-informed customer retention decisions.
+
+## 10. Key Findings
+
+The analysis of 15,000 customer records revealed several patterns affecting customer retention, subscription performance, satisfaction, and revenue.
+
+### 10.1 Overall Customer Churn
+
+The business recorded an overall churn rate of **31.9%**, representing 4,783 customers out of 15,000.
+
+| Metric | Result |
+|---|---:|
+| Total Customers | 15,000 |
+| Churned Customers | 4,783 |
+| Retained Customers | 10,217 |
+| Overall Churn Rate | 31.9% |
+
+This indicates that nearly one in every three customers had discontinued their subscription.
+
+### 10.2 Contract Type Influences Customer Retention
+
+Customers on monthly contracts recorded significantly higher churn than customers on yearly contracts.
+
+| Contract Type | Churn Rate |
+|---|---:|
+| Monthly | 47.7% |
+| Yearly | 19.7% |
+
+Monthly-contract customers churned at approximately 2.4 times the rate of yearly-contract customers.
+
+The results highlight monthly-contract customers as an important segment for retention strategies.
+
+### 10.3 Premium Subscribers Show Higher Retention
+
+Churn rates differed across subscription plans.
+
+| Subscription Plan | Churn Rate |
+|---|---:|
+| Basic | 35.7% |
+| Standard | 32.6% |
+| Premium | 20.3% |
+
+The Basic plan recorded the highest churn rate, while Premium recorded the lowest.
+
+Premium customers also had the highest average satisfaction score of **3.51**, suggesting a positive relationship between satisfaction and customer retention.
+
+### 10.4 Customer Satisfaction Has a Strong Relationship with Churn
+
+The analysis revealed a substantial difference in churn rates across satisfaction scores.
+
+| Satisfaction Score | Churn Rate |
+|---|---:|
+| 1 Star | 79.5% |
+| 2 Stars | 72.8% |
+| 3 Stars | 39.3% |
+| 4 Stars | 7.9% |
+| 5 Stars | 5.9% |
+
+Customers with satisfaction scores of 1 or 2 experienced the highest churn rates.
+
+Churn also dropped considerably between customers scoring 3 and 4, from 39.3% to 7.9%.
+
+This makes customer satisfaction an important area to investigate when developing retention strategies.
+
+### 10.5 New Customers Have Higher Churn Rates
+
+Customer tenure analysis revealed a difference in retention between newer and longer-standing customers.
+
+| Customer Tenure | Churn Rate |
+|---|---:|
+| 0–6 Months | 55% |
+| 25+ Months | 23% |
+
+Customers within their first six months recorded more than twice the churn rate of customers with 25 months or more of tenure.
+
+This highlights the importance of early customer engagement and onboarding.
+
+### 10.6 Customer Churn Has a Significant Revenue Impact
+
+The analysis quantified the financial impact of customer loss.
+
+| Revenue Metric | Amount |
+|---|---:|
+| Monthly Revenue Lost | $257,661 |
+| Estimated Annual Revenue Lost | $3.09 Million |
+| Total Lifetime Revenue Lost | $3.3 Million |
+
+The findings demonstrate that customer churn affects not only customer numbers but also recurring revenue and potential long-term business value.
+
+### 10.7 Existing Customers Represent Additional Revenue Exposure
+
+The weighted churn-risk model estimated potential revenue exposure among customers who had not yet churned.
+
+| Revenue Metric | Amount |
+|---|---:|
+| Monthly Revenue at Risk | $263,000 |
+| Annual Revenue at Risk | $3.2 Million |
+
+This highlights the importance of identifying and engaging customers who display characteristics associated with increased churn risk before they discontinue their subscriptions.
+
+### 10.8 Key Takeaways
+
+The analysis identified five important areas requiring business attention:
+
+1. **Overall retention:** 31.9% of the customer base had churned.
+2. **Contract type:** Monthly-contract customers recorded substantially higher churn than yearly-contract customers.
+3. **Subscription plan:** Basic subscribers had the highest churn rate.
+4. **Customer satisfaction:** Customers with lower satisfaction scores had significantly higher churn rates.
+5. **Early retention:** Customers within their first six months had higher churn than long-standing customers.
+
+Together, these findings show that customer retention strategies should consider contract type, subscription plan, satisfaction, tenure, and customer engagement.
 
 
 
@@ -530,52 +786,6 @@ The SQL findings provided the analytical foundation for the Power BI dashboard a
 
 
 
-
-
-- 21 features covering demographics, billing, behaviour, and satisfaction
-- Synthetic dataset modelled on real SaaS customer behaviour patterns
-
-**Process**
-1. **Data Cleaning** — handled missing values, fixed data types, standardised categorical columns in Excel
-2. **Database Setup** — imported cleaned dataset into MySQL, validated all 15,000 rows loaded correctly
-3. **Exploratory Data Analysis** — profiled distributions, averages, and segment breakdowns
-4. **Churn Segmentation** — identified highest risk customer groups across multiple dimensions
-5. **Business Insight Queries** — quantified revenue impact and identified at-risk customers still active
-
-### Key Findings**
-**Metric Result**
-1. Total customers analysed           - 15000
-2. Overall churn rate                 - 31.9%
-3. Total churned customers            - 4,783
-4. Monthly revenue lost to churn      - $257,661
-5. Estimated annual revenue lost      - $3.09 Million
-6. Total lifetime revenue lost        - $3.3 Millon
-7. Monthly revenue at risk            - $263K
-8. Annual revenue at risk             - $3.2 Millon
-9. New customer churn (0-6 months)    - 55%
-10. Loyal customer churn (25+ months) - 23% 
-
- **Churn by Contract Type**
-1.  Monthly                           -  47.7%
-2.  Yearly                            -  19.7%
-
-Monthly contract customers churn at nearly 3x the rate of yearly customers and stay 6.7 months less on average.
-
-**Churn by Subscription Plan**
-1. Basic                              -  35.7%
-2. Standard                           -  32.6%
-3. Premium                            -  20.3%
-
-Premium customers are the most loyal with the highest average satisfaction score of 3.51.
-
-**Churn by Satisfaction Score**
-1. 1 star ⭐                          -  79.5%
-2. 2 stars ⭐                         -  72.8%
-3. 3 stars ⭐                         -  39.3% .
-4. 4 stars ⭐                         -  7.9%
-5. 5 stars ⭐                         -  5.9%
-
-Customers scoring 1 or 2 churn at 70–80%. The jump from score 3 to score 4 is the critical threshold — churn drops from 39% to just 8%.
 
 ### Dashboard Overview
 
