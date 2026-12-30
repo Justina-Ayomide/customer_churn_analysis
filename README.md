@@ -279,6 +279,258 @@ The risk model assigned different weights to Low, Medium, and High-risk customer
 | Microsoft Power BI | Interactive dashboard development |
 | DAX | Measures and weighted churn-risk modelling |
 
+## 8. SQL Analysis and Methodology
+
+MySQL was used to analyse customer behaviour, measure churn, investigate customer segments, and evaluate the revenue impact of customer loss.
+
+The analysis involved creating a database, defining the customer table, validating the imported records, and writing SQL queries to answer the project's analytical questions.
+
+### 8.1 Database Creation and Table Structure
+
+A database named `user_behaviour_analysis` was created to store the customer dataset.
+
+```sql
+CREATE DATABASE user_behaviour_analysis;
+
+USE user_behaviour_analysis;
+```
+
+A table named `customer_behaviour` was created with 21 columns covering customer demographics, subscription information, billing, usage behaviour, satisfaction, and churn.
+
+The `customer_id` column was defined as the primary key to uniquely identify customer records.
+
+### 8.2 Data Validation and Preparation
+
+Before conducting the analysis, SQL queries were used to inspect the database and validate the imported dataset.
+
+The following checks were performed:
+
+- Confirmed the active database using `SELECT DATABASE()`.
+- Checked the available tables using `SHOW TABLES`.
+- Inspected the table structure using `DESCRIBE`.
+- Retrieved sample signup dates to inspect the imported values.
+- Counted the total customer records using `COUNT(*)`.
+
+The `signup_date` column was initially defined as `VARCHAR` and subsequently converted to the `DATE` data type.
+
+```sql
+ALTER TABLE customer_behaviour
+MODIFY COLUMN signup_date DATE;
+```
+
+The total number of records was checked using:
+
+```sql
+SELECT COUNT(*) AS customer_Total_number
+FROM customer_behaviour;
+```
+
+### 8.3 Overall Customer Churn Analysis
+
+The first analytical query established the overall customer position by calculating:
+
+- Total customers.
+- Total churned customers.
+- Total retained customers.
+- Overall churn rate.
+- Average monthly charges.
+- Average customer tenure.
+- Average satisfaction score.
+
+```sql
+SELECT
+    COUNT(*) AS total_customers,
+    SUM(churn) AS total_churned,
+    COUNT(*) - SUM(churn) AS total_retained,
+    ROUND(SUM(churn) / COUNT(*) * 100, 1) AS churn_rate_pct,
+    ROUND(AVG(monthly_charges), 2) AS avg_monthly_charge,
+    ROUND(AVG(tenure_months), 1) AS avg_tenure_months,
+    ROUND(AVG(satisfaction_score), 2) AS avg_satisfaction_score
+FROM customer_behaviour;
+```
+
+**Project results:**
+
+| Metric | Result |
+|---|---:|
+| Total Customers | 15,000 |
+| Churned Customers | 4,783 |
+| Retained Customers | 10,217 |
+| Overall Churn Rate | 31.9% |
+
+### 8.4 Churn Analysis by Subscription Type
+
+The next query investigated churn across the different subscription plans.
+
+The analysis grouped customers by `subscription_type` and calculated the number of customers, churned customers, retained customers, churn rate, and average satisfaction score.
+
+```sql
+SELECT
+    subscription_type,
+    COUNT(*) AS total_customers,
+    SUM(churn) AS churned,
+    COUNT(*) - SUM(churn) AS retained,
+    ROUND(SUM(churn) / COUNT(*) * 100, 1) AS churn_rate_pct,
+    ROUND(AVG(satisfaction_score), 2) AS avg_satisfaction
+FROM customer_behaviour
+GROUP BY subscription_type
+ORDER BY churn_rate_pct DESC;
+```
+
+**Key findings:**
+
+| Subscription Plan | Churn Rate |
+|---|---:|
+| Basic | 35.7% |
+| Standard | 32.6% |
+| Premium | 20.3% |
+
+The Basic subscription plan recorded the highest churn rate, while Premium recorded the lowest.
+
+### 8.5 Churn Analysis by Contract Type
+
+This query examined how customer churn differed between contract types.
+
+Customers were grouped by `contract_type`, with churn rate and average tenure calculated for each group.
+
+```sql
+SELECT
+    contract_type,
+    COUNT(*) AS total_customers,
+    SUM(churn) AS churned,
+    COUNT(*) - SUM(churn) AS retained,
+    ROUND(SUM(churn) / COUNT(*) * 100, 1) AS churn_rate_pct,
+    ROUND(AVG(tenure_months), 1) AS avg_tenure_months
+FROM customer_behaviour
+GROUP BY contract_type
+ORDER BY churn_rate_pct DESC;
+```
+
+**Key findings:**
+
+| Contract Type | Churn Rate |
+|---|---:|
+| Monthly | 47.7% |
+| Yearly | 19.7% |
+
+Monthly-contract customers recorded a considerably higher churn rate than yearly-contract customers.
+
+### 8.6 Churn Analysis by Satisfaction Score
+
+Customer satisfaction was investigated to understand how satisfaction levels related to churn.
+
+The query grouped customers by `satisfaction_score` and calculated the total customer count, number of churned customers, and churn rate for each score.
+
+```sql
+SELECT
+    satisfaction_score,
+    COUNT(*) AS total_customers,
+    SUM(churn) AS churned,
+    ROUND(SUM(churn) / COUNT(*) * 100, 1) AS churn_rate_pct
+FROM customer_behaviour
+GROUP BY satisfaction_score
+ORDER BY satisfaction_score ASC;
+```
+
+**Key findings:**
+
+| Satisfaction Score | Churn Rate |
+|---|---:|
+| 1 Star | 79.5% |
+| 2 Stars | 72.8% |
+| 3 Stars | 39.3% |
+| 4 Stars | 7.9% |
+| 5 Stars | 5.9% |
+
+The results showed substantially higher churn among customers with lower satisfaction scores.
+
+### 8.7 Revenue Impact Analysis
+
+A revenue impact query was developed to examine the monthly revenue associated with the customer base and the revenue attributable to customers who had churned.
+
+The query calculated:
+- Total monthly revenue.
+- Revenue lost to churn.
+- Percentage of monthly revenue attributable to churned customers.
+
+```sql
+SELECT
+    ROUND(SUM(monthly_charges), 2) AS total_monthly_revenue,
+    ROUND(SUM(CASE WHEN churn = 1
+        THEN monthly_charges ELSE 0 END), 2) AS revenue_lost_to_churn,
+    ROUND(SUM(CASE WHEN churn = 1
+        THEN monthly_charges ELSE 0 END)
+        / SUM(monthly_charges) * 100, 1) AS pct_revenue_at_risk
+FROM customer_behaviour;
+```
+
+This analysis helped quantify the financial impact of customer churn using monthly customer charges.
+
+### 8.8 Identification of High-Risk Active Customers
+
+A targeted query was used to identify active customers displaying multiple churn-risk characteristics.
+
+The query filtered customers based on the following conditions:
+
+- Customer had not churned (`churn = 0`).
+- Satisfaction score was 2 or below.
+- Last login was at least 30 days ago.
+- Contract type was Monthly.
+
+The results were ordered by monthly charges in descending order to prioritise customers with higher monthly charges.
+
+```sql
+SELECT
+    customer_id,
+    subscription_type,
+    contract_type,
+    satisfaction_score,
+    last_login_days_ago,
+    monthly_charges,
+    number_of_support_tickets
+FROM customer_behaviour
+WHERE churn = 0
+    AND satisfaction_score <= 2
+    AND last_login_days_ago >= 30
+    AND contract_type = 'Monthly'
+ORDER BY monthly_charges DESC
+LIMIT 10;
+```
+
+This query returned the top 10 active customers matching the selected risk conditions.
+
+It provided a practical way to identify customers who could be prioritised for retention interventions before they churned.
+
+### 8.9 Summary of SQL Analysis
+
+The SQL analysis covered the following areas:
+
+| Analysis Area | SQL Techniques Used | Purpose |
+|---|---|---|
+| Database Setup | `CREATE DATABASE`, `USE` | Database creation and selection |
+| Table Creation | `CREATE TABLE`, data types, primary key | Defining the customer data structure |
+| Data Validation | `SELECT`, `COUNT()`, `SHOW TABLES`, `DESCRIBE` | Inspecting and validating imported data |
+| Date Preparation | `ALTER TABLE`, `MODIFY COLUMN` | Converting signup dates to the DATE data type |
+| Overall Churn | `COUNT()`, `SUM()`, `AVG()`, `ROUND()` | Measuring overall customer churn |
+| Subscription Analysis | `GROUP BY`, `ORDER BY` | Comparing churn across subscription plans |
+| Contract Analysis | `GROUP BY`, `AVG()` | Comparing churn and tenure by contract type |
+| Satisfaction Analysis | `GROUP BY`, `ORDER BY` | Examining churn across satisfaction scores |
+| Revenue Analysis | `CASE WHEN`, `SUM()`, `ROUND()` | Calculating revenue associated with churn |
+| High-Risk Customer Identification | `WHERE`, multiple conditions, `ORDER BY`, `LIMIT` | Identifying active customers matching selected risk criteria |
+
+The SQL findings provided the analytical foundation for the Power BI dashboard and the project's business recommendations.
+
+
+
+
+
+
+
+
+
+
+
+
 
 - 21 features covering demographics, billing, behaviour, and satisfaction
 - Synthetic dataset modelled on real SaaS customer behaviour patterns
