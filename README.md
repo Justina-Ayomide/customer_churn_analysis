@@ -531,6 +531,7 @@ The dashboard presents customer churn patterns, subscription performance, custom
 The dashboard consists of three pages:
 
 **Page 1: Overview**
+![Overview](Customer_Churn_Overview.PNG)
 
 The Overview page provides a high-level summary of customer behaviour and churn performance.
 
@@ -545,6 +546,7 @@ Key metrics presented include:
 The page gives users an overview of the scale of customer churn and its financial impact.
 
 **Page 2: Customer Segmentation**
+![Customer Segmentation](Customer_Churn_Segmentation.PNG)
 
 The Customer Segmentation page examines churn across different customer groups.
 
@@ -562,6 +564,7 @@ Key findings include:
 - Customers with satisfaction scores of 1 and 2 recorded churn rates of 79.5% and 72.8%, respectively.
 
 **Page 3: Business Insights**
+![Business Insights](Customer_Churn_Business_Insights.PNG)
 
 The Business Insights page focuses on the financial implications of churn and the identification of customers who may require retention attention.
 
@@ -777,14 +780,211 @@ The analysis identified five important areas requiring business attention:
 
 Together, these findings show that customer retention strategies should consider contract type, subscription plan, satisfaction, tenure, and customer engagement.
 
+## 11. Business Recommendations
 
+Based on the findings from the customer churn analysis, the following recommendations are proposed to improve customer retention, reduce revenue loss, and strengthen subscription performance.
 
+### 11.1 Encourage Customers to Adopt Annual Contracts
 
+Monthly-contract customers recorded a churn rate of 47.7%, compared with 19.7% for yearly-contract customers.
 
+**Recommendation:**
+- Introduce incentives for customers who switch from monthly to annual subscriptions.
+- Offer discounts or additional benefits for annual commitments.
+- Communicate the value of longer-term subscriptions to monthly customers.
 
+**Expected Business Impact:**
 
+Reducing dependence on monthly subscriptions could improve customer retention and provide more predictable recurring revenue.
 
+### 11.2 Prioritise Customers with Low Satisfaction Scores
 
+Customers with satisfaction scores of 1 and 2 recorded churn rates of 79.5% and 72.8%, respectively.
+
+**Recommendation:**
+- Investigate the reasons behind low customer satisfaction.
+- Contact dissatisfied customers to understand their complaints.
+- Improve customer support and issue-resolution processes.
+- Monitor satisfaction scores regularly to identify declining customer experience.
+
+**Expected Business Impact:**
+
+Addressing customer dissatisfaction early could reduce preventable churn and improve customer loyalty.
+
+### 11.3 Improve the Value Proposition of the Basic Subscription Plan
+
+The Basic plan recorded the highest churn rate at 35.7%, compared with 20.3% for Premium subscribers.
+
+**Recommendation:**
+- Investigate why Basic subscribers are leaving.
+- Review the features and benefits available under the Basic plan.
+- Identify gaps between customer expectations and the value provided.
+- Consider targeted improvements to the Basic subscription offering.
+
+**Expected Business Impact:**
+
+Improving the Basic plan's perceived value could strengthen retention among customers in this segment.
+
+### 11.4 Introduce Early Customer Retention Interventions
+
+Customers within their first 0–6 months recorded a churn rate of 55%, compared with 23% among customers with 25 months or more of tenure.
+
+**Recommendation:**
+- Strengthen the onboarding experience for new customers.
+- Introduce customer engagement follow-ups during the first three months.
+- Monitor early customer activity and satisfaction.
+- Provide guidance to help new customers understand and use subscription features.
+
+**Expected Business Impact:**
+
+Early engagement could help customers recognise the value of the service and reduce early-stage customer losses.
+
+### 11.5 Monitor Inactive Customers with High Churn-Risk Characteristics
+
+The SQL analysis identified active customers with low satisfaction scores, at least 30 days of inactivity, and monthly contracts.
+
+**Recommendation:**
+- Monitor customers who have not logged in for 30 days or more.
+- Prioritise customers with low satisfaction scores for follow-up.
+- Investigate unresolved support issues.
+- Develop targeted re-engagement campaigns for inactive customers.
+
+**Expected Business Impact:**
+
+Proactive engagement could help the business identify customers who may be considering leaving and provide opportunities for intervention.
+
+### 11.6 Monitor Revenue at Risk
+
+The weighted churn-risk model estimated monthly revenue at risk of approximately $263,000 and annual revenue at risk of approximately $3.2 million.
+
+**Recommendation:**
+- Monitor revenue exposure across customer risk categories.
+- Prioritise high-risk customers with higher monthly charges.
+- Review changes in customer risk classifications over time.
+- Track whether retention interventions reduce the estimated revenue at risk.
+
+**Expected Business Impact:**
+
+Monitoring revenue exposure can help the business prioritise retention efforts based on potential financial impact.
+
+### 11.7 Summary of Business Recommendations
+
+| Identified Issue | Recommended Action | Business Goal |
+|---|---|---|
+| High monthly-contract churn | Encourage annual subscriptions | Improve customer retention |
+| High churn among dissatisfied customers | Improve customer support and satisfaction | Reduce preventable churn |
+| High Basic plan churn | Review Basic plan value | Strengthen subscription retention |
+| High early-stage churn | Improve onboarding and early engagement | Reduce new customer losses |
+| Inactive high-risk customers | Introduce targeted re-engagement | Prevent potential churn |
+| High estimated revenue at risk | Monitor and prioritise revenue exposure | Protect recurring revenue |
+
+These recommendations provide practical areas for the business to investigate and act on using the insights generated from the analysis.
+
+## 12. Project Limitations
+
+Although the project provided useful insights into customer churn, subscription behaviour, and revenue exposure, certain limitations should be considered when interpreting the results.
+
+### 12.1 Synthetic Dataset
+
+The analysis was conducted using a synthetic dataset modelled on real-world subscription-based business behaviour.
+
+Although the dataset contains 15,000 customer records and 21 features, the findings may not fully represent the behaviour of customers in an actual business environment.
+
+### 12.2 Limited Business Context
+
+The dataset provides customer, subscription, billing, usage, and satisfaction information. However, it does not provide complete operational context about the business.
+
+Factors such as competitor activity, changes in service quality, pricing decisions, and external market conditions were not established in the analysis.
+
+### 12.3 Churn Risk Model Assumptions
+
+The Power BI churn-risk model classified customers using satisfaction scores and days since their last login.
+
+The revenue-at-risk calculation assigned predefined weights:
+
+- Low Risk: 20%
+- Medium Risk: 50%
+- High Risk: 90%
+
+These weights were used to estimate potential revenue exposure. They were not established through a validated predictive model or historical probability testing.
+
+### 12.4 No Predictive Machine Learning Model
+
+The project focused on descriptive and diagnostic analysis using Excel, SQL, and Power BI.
+
+It did not involve building or validating a machine learning model to predict which individual customers would churn.
+
+Therefore, the risk classifications should be interpreted as rule-based indicators rather than confirmed predictions.
+
+### 12.6 Conclusion on Limitations
+
+The findings should be interpreted within the context of the available synthetic dataset and the analytical methods applied.
+
+Despite these limitations, the project demonstrates how structured data preparation, SQL analysis, and Power BI visualisation can be used to investigate customer churn, quantify revenue impact, and identify customer segments that may require retention attention.
+
+## 13. Conclusion
+
+This Customer Churn Analysis project examined 15,000 customer records to understand customer retention patterns, identify high-churn segments, and evaluate the financial impact of customer loss.
+
+Using Microsoft Excel, MySQL, SQL, and Power BI, the project covered data cleaning and preparation, database creation, exploratory data analysis, customer segmentation, revenue analysis, and interactive dashboard development.
+
+The analysis revealed an overall churn rate of 31.9%, with 4,783 customers recorded as churned. Monthly-contract customers and Basic plan subscribers recorded higher churn rates, while customers with lower satisfaction scores showed substantially greater churn.
+
+The project also highlighted the importance of early customer retention, as customers within their first six months recorded a churn rate of 55%. In addition, the weighted churn-risk model estimated approximately $263,000 in monthly revenue exposure among existing customers.
+
+The findings informed practical recommendations focused on improving onboarding, addressing customer dissatisfaction, reviewing subscription value, encouraging annual contracts, and monitoring customers displaying high-risk characteristics.
+
+Beyond the findings, this project strengthened the application of Excel for data preparation, SQL for analytical investigation, and Power BI for business intelligence and data visualisation.
+
+Overall, the project demonstrates how customer data can be transformed into measurable business insights that support customer retention planning and more informed business decisions.
+
+## 14. Project Structure and Repository Navigation
+
+The repository contains the SQL analysis, dashboard exports, and project documentation.
+
+```text
+Customer-Churn-Analysis/
+│
+├── Customer_Churn_Analysis.sql
+│   └── SQL queries for database creation,
+│       data validation, churn analysis,
+│       customer segmentation, and revenue analysis.
+│
+├── Customer_Churn_Analysis.pdf
+│   └── PDF export of the project dashboard.
+│
+├── Customer_Churn_Analysis.PNG
+│   └── Dashboard image export.
+│
+└── README.md
+    └── Project overview, methodology,
+        findings, and business recommendations.
+```
+
+### Repository File Guide
+
+| File | Description |
+|---|---|
+| `Customer_Churn_Analysis.sql` | Contains the MySQL database setup and analytical queries. |
+| `Customer_Churn_Analysis.pdf` | Contains the PDF export of the Power BI dashboard. |
+| `Customer_Churn_Analysis.PNG` | Provides a visual export of the project dashboard. |
+| `README.md` | Documents the project, analytical process, key findings, and recommendations. |
+
+## 15. Author
+
+**Adesoji Justina Ayomide**  
+Data Analyst | SQL | Power BI | Excel
+
+I am a Data Analyst interested in transforming raw data into meaningful insights that support business decisions.
+
+This project demonstrates my practical application of data cleaning, SQL analysis, customer segmentation, revenue analysis, and interactive dashboard development.
+
+**Connect with me:**
+
+- **LinkedIn:** [Adesoji Justina Ayomide](https://linkedin.com/in/justina-ayomide)
+- **GitHub:** [justina-ayomide](https://github.com/justina-ayomide)
+
+**Location:** Nigeria
 
 
 ### Dashboard Overview
@@ -798,38 +998,6 @@ Together, these findings show that customer retention strategies should consider
 ### Page 3 — Business Insights
 ![Business Insights](Customer_Churn_Business_Insights.PNG)
 
-### Key DAX Measures Used in Power BI
-
- 1. Churn Rate =
-
-SUM(customer_behavior[Churn])/ COUNT(customer_behavior[Customer_Id]) * 100
-
- 2. Revenue Lost to Churn
-
-Revenue Lost =
- CALCULATE(SUM(customer_behavior[Monthly_Charges]) , customer_behavior[Churn]=1)
-
-3. Churn Risk Classification
-
-Churn Risk =
-IF(customer_behavior[Satisfaction_Score]<=2 && customer_behavior[Last_Login_Days_Ago]>30, "High", IF(customer_behavior[Satisfaction_Score]=3 && customer_behavior[Last_Login_Days_Ago]>20, "Medium", "Low"))
-
-4. Weighted Revenue at Risk:
-
-Revenue at Risk =
-SUMX(customer_behavior,customer_behavior[Monthly_Charges] * SWITCH(customer_behavior[Churn Risk],"Low",0.2, "Medium", 0.5, "High",0.9, 0))
-
-5. Annual Revenue at Risk:
-
-Annual Revenue at Risk = 
-[Revenue at Risk] * 12
-
-### Business Recommendations**
-1. **Promote annual contracts** — monthly contract customers churn at 47.7% vs 19.7% for yearly. Converting them could recover significant revenue
-2. **Intervene early on low satisfaction** — customers with scores of 1 and 2 at 70-80% represent the majority of churned customers. A proactive outreach programme targeting these customers could significantly reduce revenue loss
-3. **Investigate Basic plan value** — Basic customers churn 15% points more than Premium. Review whether the plan offers sufficient value or whether pricing needs adjustment
-4. **Flag dormant customers immediately** — customers inactive for 30+ days with satisfaction scores below 3 are at critical churn risk. These should be prioritised for immediate retention outreach.
-5. **Focus on first 12 months** — new customers churn at 55%. Strong onboarding and 3-month check-ins could dramatically reduce early churn.
 
 
 ### Repository Structure
