@@ -1,5 +1,102 @@
-## Executive Summary
-Analyzed 15,000 customer records for a subscription-based business, uncovering a 31.9% churn rate responsible for $3.09M in estimated annual revenue loss. Monthly-contract customers churn nearly 3x faster than yearly customers, and satisfaction scores below 3 predict churn with 70-80% accuracy. Findings informed targeted retention recommendations including contract conversion incentives and early-intervention programs for at-risk segments.
+## Table of Contents
+
+1. [Executive Summary](#1-executive-summary)
+2. [Business Problem](#2-business-problem)
+3. [Project Objectives](#3-project-objectives)
+4. [Analytical Questions](#4-analytical-questions)
+5. [Dataset Overview](#5-dataset-overview)
+6. [Data Preparation and Quality Assessment](#6-data-preparation-and-quality-assessment)
+7. [Tools and Technologies](#7-tools-and-technologies)
+8. [SQL Analysis and Methodology](#8-sql-analysis-and-methodology)
+9. [Power BI Dashboard](#9-power-bi-dashboard)
+10. [Key Findings](#10-key-findings)
+11. [Business Recommendations](#11-business-recommendations)
+12. [Project Limitations](#12-project-limitations)
+13. [Conclusion](#13-conclusion)
+14. [Project Structure and Repository Navigation](#14-project-structure-and-repository-navigation)
+15. [Author](#15-author)
+
+## 1. Executive Summary
+
+This project analyses customer churn patterns within a subscription-based business using **15,000 customer records and 21 features** covering customer demographics, billing information, subscription behaviour, and satisfaction.
+
+The analysis identified an overall customer churn rate of **31.9%**, representing **4,783 customers lost**. This customer attrition resulted in an estimated **$3.09 million in annual revenue loss**, with an additional **$3.2 million in annual revenue currently at risk** among existing customers.
+
+Using Microsoft Excel, MySQL, and Power BI, the project followed an end-to-end data analytics process involving data cleaning, database preparation, exploratory data analysis, customer segmentation, revenue analysis, and interactive dashboard development.
+
+The analysis revealed several important patterns:
+
+- **Contract Type:** Monthly-contract customers recorded a churn rate of 47.7%, compared with 19.7% for yearly-contract customers.
+- **Customer Satisfaction:** Customers with satisfaction scores of 1 and 2 recorded churn rates of 79.5% and 72.8%, respectively.
+- **Customer Tenure:** New customers within their first 0–6 months recorded a churn rate of 55%, compared with 23% among customers with 25+ months of tenure.
+- **Subscription Plan:** Basic-plan customers recorded the highest churn rate at 35.7%, while Premium customers recorded the lowest at 20.3%.
+
+These findings highlight customer satisfaction, contract type, subscription plans, and early customer experience as important areas for further retention investigation.
+
+The project concludes with data-driven recommendations, including promoting annual subscriptions, strengthening customer onboarding, prioritising dissatisfied customers for retention interventions, and monitoring inactive customers.
+
+**The overall goal is to demonstrate how customer analytics can help subscription-based businesses understand churn behaviour, quantify revenue exposure, and make more informed customer retention decisions.**
+
+## 2. Business Problem
+
+Customer churn is a major challenge for subscription-based businesses because losing existing customers directly affects recurring revenue, customer lifetime value, and long-term business growth.
+
+When customers discontinue their subscriptions, businesses lose future revenue and may need to spend additional resources acquiring new customers to replace those who leave.
+
+The dataset used in this project contains **15,000 customer records**, with **4,783 customers recorded as churned**, representing an overall churn rate of **31.9%**.
+
+However, knowing the overall churn rate alone does not explain why customers leave, which customer segments are most affected, or how much revenue is lost through customer departures.
+
+The business therefore needs to understand how churn varies across contract types, subscription plans, customer tenure, satisfaction levels, billing patterns, and customer behaviour.
+
+Another important concern is identifying existing customers who have not yet churned but demonstrate characteristics associated with higher churn risk. These customers represent potential future revenue losses if appropriate retention measures are not considered.
+
+This project uses Excel, MySQL, and Power BI to investigate customer churn patterns, quantify the associated revenue impact, identify vulnerable customer segments, and provide actionable recommendations to support customer retention and recurring revenue stability.
+
+## 3. Project Objectives
+
+The primary objective of this project is to analyse customer churn patterns within a subscription-based business, identify customer segments with higher churn rates, quantify revenue losses, and provide data-driven recommendations to improve customer retention.
+
+The specific objectives are to:
+
+1. **Measure Customer Churn:** Calculate the total number and percentage of customers who discontinued their subscriptions.
+
+2. **Quantify Revenue Impact:** Estimate the monthly revenue lost, annual revenue lost, and potential revenue at risk due to customer churn.
+
+3. **Analyse Contract Performance:** Compare churn rates across monthly and yearly contract customers to identify differences in customer retention.
+
+4. **Evaluate Subscription Plans:** Investigate churn patterns across Basic, Standard, and Premium subscription plans.
+
+5. **Examine Customer Satisfaction:** Assess how satisfaction scores relate to customer churn rates.
+
+6. **Analyse Customer Tenure:** Compare churn patterns between new customers and long-standing customers.
+
+7. **Identify At-Risk Customers:** Use customer satisfaction and login inactivity to classify existing customers into different churn-risk categories.
+
+8. **Develop Interactive Dashboards:** Present customer churn metrics, segmentation results, and business insights through Power BI visualisations.
+
+9. **Provide Business Recommendations:** Translate analytical findings into practical retention strategies aimed at reducing customer churn and protecting recurring revenue.
+
+## 4. Analytical Questions
+
+The project was guided by the following business and analytical questions:
+
+1. How many customers are included in the dataset?
+2. How many customers have churned, and what is the overall churn rate?
+3. How much monthly and annual revenue has been lost due to customer churn?
+4. How much potential monthly and annual revenue is currently at risk?
+5. Which contract type has the highest customer churn rate?
+6. How does customer churn vary across Basic, Standard, and Premium subscription plans?
+7. How does customer satisfaction relate to churn rates?
+8. Which satisfaction score category records the highest churn rate?
+9. How does customer tenure influence observed churn patterns?
+10. How do new customers compare with long-standing customers in terms of churn?
+11. Which existing customers demonstrate higher churn risk based on satisfaction scores and login inactivity?
+12. How does customer retention differ across subscription segments?
+13. Which customer segments should the business prioritise for retention interventions?
+14. What actionable strategies could help reduce customer churn and protect recurring revenue?
+
+
 
 ### Customer Churn Analysis**
 
